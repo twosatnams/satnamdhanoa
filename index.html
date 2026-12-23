@@ -5,6 +5,7 @@
     <meta charset="utf-8" />
     <title>Satnam Dhanoa</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B0B0C'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23D69A56'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -17,7 +18,16 @@
             --dim: rgba(232, 227, 216, 0.55);
             --faint: rgba(232, 227, 216, 0.16);
             --accent: oklch(0.74 0.16 60);
-            --pad: clamp(20px, 5vw, 56px);
+            --pad: clamp(20px, 4.5vw, 64px);
+            --max-w: 1280px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding-left: var(--pad);
+            padding-right: var(--pad);
         }
 
         * {
@@ -57,10 +67,14 @@
 
         /* ─── HEADER ─── */
         header {
+            border-bottom: 1px solid var(--faint);
+        }
+
+        .header-inner {
             display: flex;
             align-items: center;
-            padding: 18px var(--pad);
-            border-bottom: 1px solid var(--faint);
+            padding-top: 18px;
+            padding-bottom: 18px;
         }
 
         .dot {
@@ -75,8 +89,12 @@
 
         /* ─── HERO ─── */
         .hero {
-            padding: clamp(56px, 10vw, 120px) var(--pad) clamp(48px, 8vw, 80px);
             border-bottom: 1px solid var(--faint);
+        }
+
+        .hero-inner {
+            padding-top: clamp(56px, 8vw, 108px);
+            padding-bottom: clamp(48px, 7vw, 80px);
         }
 
         .hero-eyebrow {
@@ -190,9 +208,13 @@
 
         /* ─── QUOTE BAND (text-only, replaces the wide portrait) ─── */
         .quote-band {
-            padding: clamp(48px, 7vw, 84px) var(--pad);
             border-bottom: 1px solid var(--faint);
             text-align: center;
+        }
+
+        .quote-inner {
+            padding-top: clamp(48px, 7vw, 84px);
+            padding-bottom: clamp(48px, 7vw, 84px);
         }
 
         .quote-band .eyebrow {
@@ -218,10 +240,17 @@
         }
 
         /* ─── PHOTO GRID (flexible 3-up; 4-up auto) ─── */
+        .photos-band {
+            border-bottom: 1px solid var(--faint);
+        }
+
         .photos {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            border-bottom: 1px solid var(--faint);
+            max-width: var(--max-w);
+            margin: 0 auto;
+            border-left: 1px solid var(--faint);
+            border-right: 1px solid var(--faint);
         }
 
         .photo {
@@ -276,6 +305,32 @@
             object-fit: cover;
         }
 
+        .photo-link {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .photo-link:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: -5px;
+        }
+
+        .photo-link .photo-cta {
+            position: absolute;
+            bottom: 18px;
+            left: 18px;
+            padding: 8px 12px;
+            background: rgba(11, 11, 12, 0.8);
+            color: var(--fg);
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .photo-link:hover .photo-cta {
+            color: var(--accent);
+        }
+
         /* placeholder fill */
         .ph-fill {
             position: absolute;
@@ -296,8 +351,8 @@
 
         /* ─── PROJECTS ─── */
         .projects {
-            padding: clamp(40px, 6vw, 64px) var(--pad) clamp(20px, 3vw, 28px);
-            border-bottom: 1px solid var(--faint);
+            padding-top: clamp(40px, 6vw, 64px);
+            padding-bottom: clamp(40px, 6vw, 64px);
         }
 
         .section-eyebrow {
@@ -308,6 +363,7 @@
         .project-list {
             display: flex;
             flex-direction: column;
+            gap: 8px;
         }
 
         .project {
@@ -316,11 +372,6 @@
             gap: clamp(16px, 3vw, 32px);
             align-items: center;
             padding: clamp(20px, 3vw, 28px) 0;
-            border-top: 1px solid var(--faint);
-        }
-
-        .project:last-child {
-            border-bottom: 1px solid var(--faint);
         }
 
         .project .num {
@@ -356,59 +407,68 @@
         }
 
         /* ─── LINKS ─── */
+        .links-band {
+            border-top: 1px solid var(--faint);
+        }
+
         .links {
-            padding: clamp(40px, 6vw, 64px) var(--pad);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 32px;
+            padding-top: 24px;
+            padding-bottom: 24px;
+        }
+
+        .links .section-eyebrow {
+            margin-bottom: 0;
         }
 
         .link-list {
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
+            gap: 24px;
         }
 
         .link {
-            display: grid;
-            grid-template-columns: 1fr auto;
+            display: inline-flex;
             align-items: center;
-            gap: 16px;
-            padding: clamp(18px, 3vw, 24px) 0;
-            border-top: 1px solid var(--faint);
-            transition: padding-left 0.25s cubic-bezier(.2, .7, .3, 1);
-        }
-
-        .link:last-child {
-            border-bottom: 1px solid var(--faint);
+            gap: 10px;
+            padding: 8px 0;
         }
 
         .link:hover {
-            padding-left: 12px;
+            color: var(--accent);
+        }
+
+        .project:focus-visible,
+        .link:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 6px;
         }
 
         .link .name {
-            font-family: "Instrument Serif", serif;
-            font-weight: 400;
-            font-size: clamp(28px, 5vw, 48px);
-            letter-spacing: -0.025em;
-            line-height: 1;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.4;
         }
 
         .link .arrow {
-            font-family: "Instrument Serif", serif;
-            font-style: italic;
-            font-size: clamp(24px, 3.5vw, 36px);
+            font-size: 17px;
             color: var(--accent);
-            transition: transform 0.25s cubic-bezier(.2, .7, .3, 1);
-        }
-
-        .link:hover .arrow {
-            transform: translate(6px, -6px);
         }
 
         /* ─── FOOTER ─── */
+        .footer-band {
+            border-top: 1px solid var(--faint);
+        }
+
         footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 28px var(--pad) 32px;
+            padding-top: 28px;
+            padding-bottom: 32px;
             flex-wrap: wrap;
             gap: 12px;
         }
@@ -427,61 +487,72 @@
 <body>
 
     <header>
-        <span class="mono"><span class="dot"></span>Satnam Dhanoa</span>
+        <div class="container header-inner">
+            <span class="mono"><span class="dot"></span>Satnam Dhanoa</span>
+        </div>
     </header>
 
     <!-- HERO -->
     <section class="hero">
-        <div class="mono hero-eyebrow">◆ Personal index</div>
+        <div class="container hero-inner">
+            <div class="mono hero-eyebrow">◆ Personal index</div>
 
-        <div class="hero-top">
-            <div class="hero-copy">
-                <h1 class="name">
-                    Satnam<br />
-                    <span class="last">Dhanoa<span class="pip"></span></span>
-                </h1>
-                <p class="lede">
-                    Building with precision. Moving with intention.
-                </p>
+            <div class="hero-top">
+                <div class="hero-copy">
+                    <h1 class="name">
+                        Satnam<br />
+                        <span class="last">Dhanoa<span class="pip"></span></span>
+                    </h1>
+                    <p class="lede">
+                        Building with precision. Moving with intention.
+                    </p>
+                </div>
+                <figure class="headshot">
+                    <img src="images/me.jpg" alt="Portrait of Satnam Dhanoa" />
+                </figure>
             </div>
-            <figure class="headshot">
-                <img src="images/me.jpg" alt="Portrait of Satnam Dhanoa" />
-            </figure>
         </div>
     </section>
 
     <!-- QUOTE BAND (text-only) -->
     <section class="quote-band">
-        <div class="mono eyebrow">◆ A note</div>
-        <p class="quote">
-            Different settings.<br />
-            Same <em class="accent">standard</em>.
-        </p>
+        <div class="container quote-inner">
+            <div class="mono eyebrow">◆ A note</div>
+            <p class="quote">
+                Different settings.<br />
+                Same <em class="accent">standard</em>.
+            </p>
+        </div>
     </section>
 
     <!-- LIVES — flexible photo grid (Floor / Trail / Court [+ optional 4th]) -->
-    <section class="photos">
-        <figure class="photo">
-            <div class="label">◆ On the trail</div>
-            <img src="images/hiking.jpg" alt="Satnam Dhanoa hiking" />
-            <div class="num">01</div>
-        </figure>
-        <figure class="photo">
-            <div class="label">◆ On the floor</div>
-            <img src="images/dance.jpg" alt="Satnam Dhanoa dancing ballroom" />
-            <div class="num">02</div>
-        </figure>
-        <figure class="photo">
-            <div class="label">◆ On the court</div>
-            <img src="images/tennis.jpg" alt="Satnam Dhanoa playing tennis" />
-            <div class="num">03</div>
-        </figure>
-        <!-- To add a 4th, just paste another <figure class="photo">…</figure> here.
-       The grid auto-flows: 4 cells become 2×2 on tablet, 1×4 on phone, 4-across on wide screens. -->
+    <section class="photos-band">
+        <div class="photos">
+            <figure class="photo">
+                <div class="label">◆ On the trail</div>
+                <img src="images/hiking.jpg" alt="Satnam Dhanoa hiking" />
+                <div class="num">01</div>
+            </figure>
+            <figure class="photo">
+                <a class="photo-link" href="/dance/">
+                    <div class="label">◆ On the floor</div>
+                    <img src="images/dance.jpg" alt="Satnam Dhanoa dancing ballroom" />
+                    <span class="photo-cta">Explore my dance journey ↗</span>
+                    <div class="num">02</div>
+                </a>
+            </figure>
+            <figure class="photo">
+                <div class="label">◆ On the court</div>
+                <img src="images/tennis.jpg" alt="Satnam Dhanoa playing tennis" />
+                <div class="num">03</div>
+            </figure>
+            <!-- To add a 4th, just paste another <figure class="photo">…</figure> here.
+           The grid auto-flows: 4 cells become 2×2 on tablet, 1×4 on phone, 4-across on wide screens. -->
+        </div>
     </section>
 
     <!-- PROJECTS -->
-    <section class="projects">
+    <section class="projects container">
         <div class="mono section-eyebrow">◆ Building</div>
         <div class="project-list">
             <a class="project" href="https://dazzle.dance" target="_blank" rel="noreferrer">
@@ -504,17 +575,21 @@
     </section>
 
     <!-- LINKS -->
-    <section class="links">
-        <div class="mono section-eyebrow">◆ Elsewhere</div>
-        <div class="link-list">
-            <a class="link" href="https://linkedin.com/in/satnamdhanoa" target="_blank" rel="noreferrer"><span class="name">LinkedIn</span><span class="arrow">↗</span></a>
+    <section class="links-band">
+        <div class="links container">
+            <div class="mono section-eyebrow">◆ Elsewhere</div>
+            <div class="link-list">
+                <a class="link" href="https://linkedin.com/in/satnamdhanoa" target="_blank" rel="noreferrer"><span class="name">LinkedIn</span><span class="arrow">↗</span></a>
+            </div>
         </div>
     </section>
 
-    <footer>
-        <span class="mono">© Satnam Dhanoa · 2026</span>
-        <span class="mono end">— end of index ◆</span>
-    </footer>
+    <div class="footer-band">
+        <footer class="container">
+            <span class="mono">© Satnam Dhanoa · 2026</span>
+            <span class="mono end">— end of index ◆</span>
+        </footer>
+    </div>
 
 </body>
 
