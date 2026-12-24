@@ -64,8 +64,7 @@ figure, p, h1, h2, h3 { margin: 0; }
     justify-content: space-between;
     align-items: center;
     gap: 24px;
-    padding-top: 20px;
-    padding-bottom: 20px;
+    min-height: 60px;
 }
 .identity { color: var(--fg); white-space: nowrap; }
 .dot {
@@ -77,27 +76,31 @@ figure, p, h1, h2, h3 { margin: 0; }
     background: var(--accent);
 }
 nav { display: flex; gap: clamp(16px, 3vw, 36px); }
-nav a { font-size: 13px; color: var(--dim); padding: 8px 0; }
+nav a { font-size: 13px; color: var(--dim); padding: 6px 0; }
 nav a:hover, .site-footer a:hover { color: var(--accent); }
 
 /* Hero */
+.hero-band {
+    display: flex;
+    align-items: center;
+}
 .hero {
     display: grid;
     grid-template-columns: 1fr 0.9fr;
     align-items: center;
     gap: clamp(36px, 6vw, 96px);
-    padding-top: clamp(36px, 5vw, 72px);
-    padding-bottom: clamp(44px, 6vw, 84px);
+    padding-top: clamp(28px, 3.5vh, 48px);
+    padding-bottom: clamp(28px, 3.5vh, 48px);
 }
 .hero-copy { padding: 4px 0; }
 h1, h2, h3, .hero-lede {
     font-family: "Instrument Serif", Georgia, serif;
     font-weight: 400;
 }
-h1 { font-size: clamp(84px, 10.5vw, 152px); line-height: 0.88; letter-spacing: -0.045em; }
+h1 { font-size: clamp(76px, 9.2vw, 138px); line-height: 0.88; letter-spacing: -0.045em; }
 h1 em, h2 em { color: var(--accent); font-weight: 400; }
-.hero-lede { margin-top: 32px; font-size: clamp(28px, 3vw, 42px); line-height: 1.14; letter-spacing: -0.02em; }
-.intro { max-width: 39ch; margin-top: 22px; font-size: 17px; line-height: 1.65; color: var(--dim); }
+.hero-lede { margin-top: 26px; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.14; letter-spacing: -0.02em; }
+.intro { max-width: 39ch; margin-top: 20px; font-size: 16.5px; line-height: 1.65; color: var(--dim); }
 .text-link {
     display: inline-flex;
     align-items: center;
@@ -119,6 +122,20 @@ h1 em, h2 em { color: var(--accent); font-weight: 400; }
 .hero-portrait img {
     aspect-ratio: 4 / 5;
     object-fit: cover;
+}
+@media (min-width: 781px) {
+    .hero-band {
+        min-height: min(calc(100svh - 61px), 980px);
+    }
+    .hero-portrait {
+        display: flex;
+        justify-content: flex-end;
+    }
+    .hero-portrait img {
+        width: auto;
+        max-width: 100%;
+        height: min(70svh, 640px);
+    }
 }
 
 /* Full-width centered sections (eyebrow sits above, matching homepage) */
