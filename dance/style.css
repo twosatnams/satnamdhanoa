@@ -77,7 +77,7 @@ figure, p, h1, h2, h3 { margin: 0; }
 }
 nav { display: flex; gap: clamp(16px, 3vw, 36px); }
 nav a { font-size: 13px; color: var(--dim); padding: 6px 0; }
-nav a:hover, .site-footer a:hover { color: var(--accent); }
+nav a[aria-current="page"], nav a:hover, .site-footer a:hover { color: var(--accent); }
 
 /* Hero */
 .hero-band {
@@ -260,7 +260,6 @@ video::cue {
 }
 
 @media (max-width: 780px) {
-    .header-inner { flex-wrap: wrap; gap: 8px 20px; }
     .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 36px; }
     h1 { font-size: clamp(86px, 22vw, 148px); }
     .hero-lede { margin-top: 26px; }

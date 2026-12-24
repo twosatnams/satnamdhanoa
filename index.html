@@ -78,6 +78,11 @@
             min-height: 60px;
         }
 
+        .identity {
+            color: var(--fg);
+            white-space: nowrap;
+        }
+
         .site-nav {
             display: flex;
             gap: clamp(16px, 3vw, 36px);
@@ -544,7 +549,7 @@
 
     <header>
         <div class="container header-inner">
-            <span class="mono"><span class="dot"></span>Satnam Dhanoa</span>
+            <a class="identity mono" href="/"><span class="dot" aria-hidden="true"></span>Satnam Dhanoa</a>
             <nav class="site-nav" aria-label="Primary">
                 <a href="/work/">Work</a>
                 <a href="/dance/">Dance</a>
